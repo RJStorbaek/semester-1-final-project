@@ -2,3 +2,6 @@ Due to a misunderstanding regarding when development could begin, I had less tim
 
 https://github.com/RJStorbaek/semester-1-final-project
 https://rjstorbaek.github.io/semester-1-final-project/
+
+References:
+Inter font, supplied by Google Fonts. Previously used in earlier assignments, because it's a font I ended up liking.
