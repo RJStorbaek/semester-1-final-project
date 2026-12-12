@@ -1,0 +1,11 @@
+.logo {
+  font-size: 3rem;
+  letter-spacing: -0.04em;
+  font-weight: 800;
+  color: var(--color-text-primary);
+  text-decoration: none;
+}
+
+.logo__accent {
+  color: var(--color-accent);
+}
