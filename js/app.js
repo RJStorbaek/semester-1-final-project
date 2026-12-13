@@ -62,19 +62,16 @@ if (productGrid) {
 }
 
 function addToCart(productId) {
-  console.log(productId);
   const selectedProduct = products.find((product) => product.id === productId);
-  console.log(selectedProduct);
+
   if (!selectedProduct || selectedProduct.stock <= 0) {
     return;
   }
   const existingCartItem = cart.find((item) => item.id === productId);
-  console.log(existingCartItem);
+
   if (!existingCartItem) {
     cart.push({ id: productId, quantity: 1 });
   } else if (existingCartItem.quantity < selectedProduct.stock) {
     existingCartItem.quantity++;
   }
-
-  console.log(cart);
 }
