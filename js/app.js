@@ -1,6 +1,6 @@
 const productGrid = document.getElementById("product-grid");
 
-const cart = [];
+const cart = JSON.parse(localStorage.getItem("cart")) || [];
 
 // Render product cards
 function renderProducts(productsToRender) {
@@ -74,4 +74,10 @@ function addToCart(productId) {
   } else if (existingCartItem.quantity < selectedProduct.stock) {
     existingCartItem.quantity++;
   }
+  saveCart();
+}
+// localStorage to stop array from being reset when navigating to another page or refreshing. localStorage only stores strings, so the cart array has to be converted to a string
+function saveCart() {
+  localStorage.setItem("cart", JSON.stringify(cart));
+  //
 }
