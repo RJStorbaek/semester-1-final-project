@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="./css/layout.css" />
     <link rel="stylesheet" href="./css/logo.css" />
     <link rel="stylesheet" href="./css/header.css" />
+    <link rel="stylesheet" href="./css/catalogue.css" />
     <link rel="stylesheet" href="./css/footer.css" />
     <title>Products</title>
   </head>
@@ -34,7 +35,18 @@
         </ul>
       </nav>
     </header>
-    <main></main>
+    <main>
+      <section class="catalogue">
+        <h1 class="catalogue__headline">Catalogue</h1>
+        <div class="catalogue__layout">
+          <aside class="filters"></aside>
+          <div class="catalogue__content">
+            <div class="catalogue__controls"></div>
+            <div class="catalogue__grid" id="product-grid"></div>
+          </div>
+        </div>
+      </section>
+    </main>
     <footer class="footer">
       <a href="./index.html" class="logo"
         >fullstendig<span class="logo__accent">.</span></a

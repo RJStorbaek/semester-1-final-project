@@ -1,3 +1,5 @@
+// Data set for all the products
+
 const products = [
   {
     id: 1,
