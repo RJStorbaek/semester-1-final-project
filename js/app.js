@@ -1,11 +1,15 @@
 const productGrid = document.getElementById("product-grid");
 
+const cart = [];
+
 // Render product cards
 function renderProducts(productsToRender) {
   productGrid.textContent = "";
   for (const product of productsToRender) {
     const productCard = document.createElement("article");
     productCard.classList.add("product-card");
+    const existingCartItem = cart.find((item) => item.id === product.id);
+    let buttonText = "Add to cart";
     // Give stock value and message different colours and messages based on stock, and disable the add to cart button for out of stock products.
     let stockMessage;
     let stockClass;
@@ -24,18 +28,30 @@ function renderProducts(productsToRender) {
       buttonStatus = "disabled";
     }
 
+    if (existingCartItem && existingCartItem.quantity >= product.stock) {
+      buttonStatus = "disabled";
+      buttonText = "Maximum stock reached";
+    }
+
     productCard.innerHTML = `
     <p class="product-card__brand">${product.brand}</p>
     <h2 class="product-card__name">${product.name}</h2>
     <p class="product-card__description">${product.description}</p>
     <p class="product-card__price">${product.price} kr</p>
     <p class="product-card__stock ${stockClass}">${stockMessage}</p>
-    <button class="product-card__button" type="button" ${buttonStatus} data-id="${product.id}"}>Add to cart</button>
+    <button class="product-card__button" type="button" ${buttonStatus} data-id="${product.id}">${buttonText}</button>
 
     `;
+    // Click event listener. Adds to cart when button is clicked and disables button if quantity is equal to stock.
     const addToCartButton = productCard.querySelector(".product-card__button");
+
     addToCartButton.addEventListener("click", function () {
-      console.log(addToCartButton.dataset.id);
+      addToCart(Number(addToCartButton.dataset.id));
+      const existingCartItem = cart.find((item) => item.id === product.id);
+      if (existingCartItem.quantity >= product.stock) {
+        addToCartButton.disabled = true;
+        addToCartButton.textContent = "Maximum stock reached";
+      }
     });
     productGrid.appendChild(productCard);
   }
@@ -43,4 +59,22 @@ function renderProducts(productsToRender) {
 //  Only render product cards if productGrid exists. This stops the products from being rendered on index.html and cart.html
 if (productGrid) {
   renderProducts(products);
+}
+
+function addToCart(productId) {
+  console.log(productId);
+  const selectedProduct = products.find((product) => product.id === productId);
+  console.log(selectedProduct);
+  if (!selectedProduct || selectedProduct.stock <= 0) {
+    return;
+  }
+  const existingCartItem = cart.find((item) => item.id === productId);
+  console.log(existingCartItem);
+  if (!existingCartItem) {
+    cart.push({ id: productId, quantity: 1 });
+  } else if (existingCartItem.quantity < selectedProduct.stock) {
+    existingCartItem.quantity++;
+  }
+
+  console.log(cart);
 }
