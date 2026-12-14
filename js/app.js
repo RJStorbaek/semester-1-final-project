@@ -106,6 +106,10 @@ function decreaseQuantity(productId) {
 // Render cart
 function renderCart(cartToRender) {
   cartItems.textContent = "";
+  if (cartToRender.length === 0) {
+    // If array length is 0, show empty shopping cart message.
+    cartItems.textContent = "Your shopping cart is empty.";
+  }
   for (const item of cartToRender) {
     const itemCard = document.createElement("article");
     itemCard.classList.add("item-card");
@@ -159,8 +163,13 @@ function renderCartSummary() {
 <p class="cart__summary-total">Total: ${totalPrice} kr</p>
 <button class="cart__checkout" type="button">Checkout</button>
 `;
+  const checkoutButton = cartSummary.querySelector(".cart__checkout");
+  if (totalQuantity === 0) {
+    checkoutButton.hidden = true;
+  }
 }
 
+// Function for item counter for cart and header.
 function getCartQuantity() {
   let totalQuantity = 0;
   for (const item of cart) {

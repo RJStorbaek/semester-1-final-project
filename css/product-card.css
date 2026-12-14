@@ -1,0 +1,11 @@
+.product-card__stock--available {
+  color: var(--color-stock-available);
+}
+
+.product-card__stock--low {
+  color: var(--color-stock-low);
+}
+
+.product-card__stock--unavailable {
+  color: var(--color-stock-unavailable);
+}
