@@ -5,13 +5,14 @@ const cartCount = document.getElementById("cart-count");
 const categoryFilters = document.querySelectorAll('input[name="category"]');
 const productSearch = document.getElementById("product-search");
 const productSort = document.getElementById("product-sort");
+const featuredGrid = document.getElementById("featured-grid");
 
 // Restore saved cart from localStorage or create empty array if no cart is saved. JSON.parse is the opposite of JSON.stringify. Turning the string back into an array.
 const cart = JSON.parse(localStorage.getItem("cart")) || [];
 
 // Render product cards for catalogue
-function renderProducts(productsToRender) {
-  productGrid.textContent = "";
+function renderProducts(productsToRender, targetGrid) {
+  targetGrid.textContent = "";
   for (const product of productsToRender) {
     const productCard = document.createElement("article");
     productCard.classList.add("product-card");
@@ -60,7 +61,7 @@ function renderProducts(productsToRender) {
         addToCartButton.textContent = "Maximum stock reached";
       }
     });
-    productGrid.appendChild(productCard);
+    targetGrid.appendChild(productCard);
   }
 }
 
@@ -236,7 +237,7 @@ function filterProducts() {
   } else if (sortValue === "name-descending") {
     filteredProducts.sort((a, b) => b.name.localeCompare(a.name));
   }
-  renderProducts(filteredProducts);
+  renderProducts(filteredProducts, productGrid);
 }
 
 if (productSort) {
@@ -255,4 +256,10 @@ if (productGrid) {
     }
   }
   filterProducts();
+}
+
+// Render featured items in the featured-grid on the homepage. (featuredGrid only exists on the homepage, so it will only render on the homepage. Other statements use the same logic to specify where they are rendered.)
+if (featuredGrid) {
+  const featuredProducts = products.filter((product) => product.featured);
+  renderProducts(featuredProducts, featuredGrid);
 }
