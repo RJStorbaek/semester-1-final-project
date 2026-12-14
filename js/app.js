@@ -92,7 +92,6 @@ function renderCart(cartToRender) {
     const itemCard = document.createElement("article");
     itemCard.classList.add("item-card");
     const selectedProduct = products.find((product) => product.id === item.id);
-    console.log(selectedProduct);
     itemCard.innerHTML = `
     <p class="item-card__brand">${selectedProduct.brand}</p>
     <h2 class="item-card__name">${selectedProduct.name}</h2>
