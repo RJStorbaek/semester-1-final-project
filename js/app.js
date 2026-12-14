@@ -1,6 +1,7 @@
 const productGrid = document.getElementById("product-grid");
 const cartSummary = document.getElementById("cart-summary");
 const cartItems = document.getElementById("cart-items");
+const cartCount = document.getElementById("cart-count");
 
 // Restore saved cart from localStorage or create empty array if no cart is saved. JSON.parse is the opposite of JSON.stringify. Turning the string back into an array.
 const cart = JSON.parse(localStorage.getItem("cart")) || [];
@@ -63,10 +64,10 @@ function renderProducts(productsToRender) {
 if (productGrid) {
   renderProducts(products);
 }
-
+// Implement addToCart functionality.
 function addToCart(productId) {
   const selectedProduct = products.find((product) => product.id === productId);
-
+  // Stops the rest of the function from executing if product is out of stock or does not exist.
   if (!selectedProduct || selectedProduct.stock <= 0) {
     return;
   }
@@ -78,6 +79,7 @@ function addToCart(productId) {
     existingCartItem.quantity++;
   }
   saveCart();
+  updateCartCount();
 }
 // localStorage to stop array from being reset when navigating to another page or refreshing. localStorage only stores strings, so the cart array has to be converted to a string.
 function saveCart() {
@@ -87,14 +89,18 @@ function saveCart() {
 function decreaseQuantity(productId) {
   const existingCartItem = cart.find((item) => item.id === productId);
   if (!existingCartItem) {
+    //  Stops function from decreasing quantity of a product that is not in the cart.
     return;
   } else if (existingCartItem.quantity > 1) {
+    // if quantity of cart item is greater than 1, lower it by 1.
     existingCartItem.quantity--;
   } else {
+    // if cart item is 1, remove it from the cart.
     const itemIndex = cart.findIndex((item) => item.id === productId);
     cart.splice(itemIndex, 1);
   }
   saveCart();
+  updateCartCount();
 }
 
 // Render cart
@@ -143,11 +149,10 @@ if (cartItems) {
 // Show cart total and total item count
 function renderCartSummary() {
   let totalPrice = 0;
-  let totalQuantity = 0;
+  const totalQuantity = getCartQuantity();
   for (const item of cart) {
     const selectedProduct = products.find((product) => product.id === item.id);
     totalPrice += selectedProduct.price * item.quantity;
-    totalQuantity += item.quantity;
   }
   cartSummary.innerHTML = `
 <h2 class="cart__summary-headline">Order summary (${totalQuantity} items)</h2>
@@ -155,3 +160,18 @@ function renderCartSummary() {
 <button class="cart__checkout" type="button">Checkout</button>
 `;
 }
+
+function getCartQuantity() {
+  let totalQuantity = 0;
+  for (const item of cart) {
+    totalQuantity += item.quantity;
+  }
+  //   This returns the value so it can be used outside of the function.
+  return totalQuantity;
+}
+
+function updateCartCount() {
+  cartCount.textContent = getCartQuantity();
+}
+
+updateCartCount();
