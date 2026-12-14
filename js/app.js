@@ -167,6 +167,12 @@ function renderCartSummary() {
   if (totalQuantity === 0) {
     checkoutButton.hidden = true;
   }
+  // Make checkoutButton empty the cart array, and take take user to checkout.html
+  checkoutButton.addEventListener("click", function () {
+    cart.length = 0;
+    saveCart();
+    window.location.href = "./checkout.html";
+  });
 }
 
 // Function for item counter for cart and header.
