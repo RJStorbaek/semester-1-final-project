@@ -3,6 +3,7 @@ const cartSummary = document.getElementById("cart-summary");
 const cartItems = document.getElementById("cart-items");
 const cartCount = document.getElementById("cart-count");
 const categoryFilters = document.querySelectorAll('input[name="category"]');
+const productSearch = document.getElementById("product-search");
 
 // Restore saved cart from localStorage or create empty array if no cart is saved. JSON.parse is the opposite of JSON.stringify. Turning the string back into an array.
 const cart = JSON.parse(localStorage.getItem("cart")) || [];
@@ -192,16 +193,38 @@ function updateCartCount() {
 
 updateCartCount();
 
-// Add filtering functionality for products.html
+// Add category filtering functionality for products.html
 for (const categoryFilter of categoryFilters) {
   categoryFilter.addEventListener("change", function () {
-    if (categoryFilter.value === "All") {
-      renderProducts(products);
-    } else {
-      const filteredProducts = products.filter(
-        (product) => product.category === categoryFilter.value,
-      );
-      renderProducts(filteredProducts);
-    }
+    filterProducts();
   });
+}
+// Add search functionality
+if (productSearch) {
+  productSearch.addEventListener("input", function () {
+    filterProducts();
+  });
+}
+
+// Combine category filtering and product searching
+function filterProducts() {
+  let filteredProducts = products;
+  const selectedCategory = document.querySelector(
+    'input[name="category"]:checked',
+  ).value;
+  if (selectedCategory !== "All") {
+    filteredProducts = filteredProducts.filter(
+      (product) => product.category === selectedCategory,
+    );
+  }
+  const searchValue = productSearch.value.toLowerCase();
+
+  filteredProducts = filteredProducts.filter(
+    (product) =>
+      product.name.toLowerCase().includes(searchValue) ||
+      product.brand.toLowerCase().includes(searchValue) ||
+      product.description.toLowerCase().includes(searchValue) ||
+      product.category.toLowerCase().includes(searchValue),
+  );
+  renderProducts(filteredProducts);
 }

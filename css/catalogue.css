@@ -42,15 +42,11 @@
     grid-template-columns: repeat(4, 1fr);
   }
 }
-
-.product-card__stock--available {
-  color: var(--color-stock-available);
-}
-
-.product-card__stock--low {
-  color: var(--color-stock-low);
-}
-
-.product-card__stock--unavailable {
-  color: var(--color-stock-unavailable);
+/* Hides search label for design purposes, but keeps the element for accessibility purposes. */
+.catalogue__search-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
 }
