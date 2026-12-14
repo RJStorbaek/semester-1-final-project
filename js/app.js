@@ -2,6 +2,7 @@ const productGrid = document.getElementById("product-grid");
 const cartSummary = document.getElementById("cart-summary");
 const cartItems = document.getElementById("cart-items");
 const cartCount = document.getElementById("cart-count");
+const categoryFilters = document.querySelectorAll('input[name="category"]');
 
 // Restore saved cart from localStorage or create empty array if no cart is saved. JSON.parse is the opposite of JSON.stringify. Turning the string back into an array.
 const cart = JSON.parse(localStorage.getItem("cart")) || [];
@@ -190,3 +191,17 @@ function updateCartCount() {
 }
 
 updateCartCount();
+
+// Add filtering functionality for products.html
+for (const categoryFilter of categoryFilters) {
+  categoryFilter.addEventListener("change", function () {
+    if (categoryFilter.value === "All") {
+      renderProducts(products);
+    } else {
+      const filteredProducts = products.filter(
+        (product) => product.category === categoryFilter.value,
+      );
+      renderProducts(filteredProducts);
+    }
+  });
+}
