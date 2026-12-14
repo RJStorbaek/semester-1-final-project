@@ -83,9 +83,21 @@ function addToCart(productId) {
 function saveCart() {
   localStorage.setItem("cart", JSON.stringify(cart));
 }
+// Add logic for decrease button on the cart page. If quantity is higher than 1, lower quantity by 1. If quantity is 1, remove item (splice) from array.
+function decreaseQuantity(productId) {
+  const existingCartItem = cart.find((item) => item.id === productId);
+  if (!existingCartItem) {
+    return;
+  } else if (existingCartItem.quantity > 1) {
+    existingCartItem.quantity--;
+  } else {
+    const itemIndex = cart.findIndex((item) => item.id === productId);
+    cart.splice(itemIndex, 1);
+  }
+  saveCart();
+}
 
 // Render cart
-
 function renderCart(cartToRender) {
   cartItems.textContent = "";
   for (const item of cartToRender) {
@@ -104,6 +116,7 @@ function renderCart(cartToRender) {
     </div>
     <p class="item-card__subtotal">${selectedProduct.price * item.quantity} kr</p>
     `;
+    // Add button on the cart page that increases quantity of an item in the cart. Uses the logic used for the add to cart button.
     const increaseButton = itemCard.querySelector(".item-card__increase");
     increaseButton.addEventListener("click", function () {
       addToCart(item.id);
@@ -113,6 +126,10 @@ function renderCart(cartToRender) {
       increaseButton.disabled = true;
     }
     const decreaseButton = itemCard.querySelector(".item-card__decrease");
+    decreaseButton.addEventListener("click", function () {
+      decreaseQuantity(item.id);
+      renderCart(cart);
+    });
 
     cartItems.appendChild(itemCard);
   }
