@@ -42,7 +42,70 @@
       <section class="catalogue">
         <h1 class="catalogue__headline">Catalogue</h1>
         <div class="catalogue__layout">
-          <aside class="filters"></aside>
+          <aside class="filters">
+            <h2 class="filters__headline">Filters</h2>
+            <fieldset class="filters__group">
+              <legend class="filters__legend">Category</legend>
+
+              <div class="filters__option">
+                <input
+                  type="radio"
+                  id="filters-all"
+                  name="category"
+                  value="All"
+                  checked
+                /><label for="filters-all">All categories</label>
+              </div>
+              <div class="filters__option">
+                <input
+                  type="radio"
+                  id="filters-cpu"
+                  name="category"
+                  value="CPU"
+                /><label for="filters-cpu">CPU</label>
+              </div>
+              <div class="filters__option">
+                <input
+                  type="radio"
+                  id="filters-gpu"
+                  name="category"
+                  value="GPU"
+                /><label for="filters-gpu">GPU</label>
+              </div>
+              <div class="filters__option">
+                <input
+                  type="radio"
+                  id="filters-ram"
+                  name="category"
+                  value="RAM"
+                /><label for="filters-ram">RAM</label>
+              </div>
+              <div class="filters__option">
+                <input
+                  type="radio"
+                  id="filters-storage"
+                  name="category"
+                  value="Storage"
+                /><label for="filters-storage">Storage</label>
+              </div>
+              <div class="filters__option">
+                <input
+                  type="radio"
+                  id="filters-monitors"
+                  name="category"
+                  value="Monitors"
+                /><label for="filters-monitors">Monitors</label>
+              </div>
+              <div class="filters__option">
+                <input
+                  type="radio"
+                  id="filters-accessories"
+                  name="category"
+                  value="Accessories"
+                /><label for="filters-accessories">Accessories</label>
+              </div>
+            </fieldset>
+          </aside>
           <div class="catalogue__content">
             <div class="catalogue__controls"></div>
             <div class="catalogue__grid" id="product-grid"></div>
