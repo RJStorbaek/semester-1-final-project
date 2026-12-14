@@ -5,11 +5,15 @@ https://rjstorbaek.github.io/semester-1-final-project/
 
 ## Sources and credits
 
-Inter font, supplied by Google Fonts. Previously used in earlier assignments, because it's a font I ended up liking.
+The fictional pricing was inspired by Norwegian hardware prices in December 2026, loosely gathered from www.prisjakt.no.
+I used ChatGPT to gather prices and descriptions for the products.
+
+ChatGPT introduced me to URLSearchParams and helped me retrieve category values from the URL. I used this to connect the category links on the homepage to the existing filtering functionality.
 
 ### Images
 
 Homepage promotional image:
+https://pixabay.com/photos/computer-keyboard-apple-electronics-2564367/
 StockSnap (https://pixabay.com/users/stocksnap-894430/)
 from Pixabay. Used under the Pixabay Content License (https://pixabay.com/service/license-summary/)
 

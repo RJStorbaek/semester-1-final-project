@@ -63,10 +63,7 @@ function renderProducts(productsToRender) {
     productGrid.appendChild(productCard);
   }
 }
-//  Only render product cards if productGrid exists. This stops the products from being rendered on index.html and cart.html.
-if (productGrid) {
-  renderProducts(products);
-}
+
 // Implement addToCart functionality.
 function addToCart(productId) {
   const selectedProduct = products.find((product) => product.id === productId);
@@ -246,4 +243,16 @@ if (productSort) {
   productSort.addEventListener("change", function () {
     filterProducts();
   });
+}
+
+// Add functionality to category buttons on the home page.
+if (productGrid) {
+  const urlParams = new URLSearchParams(window.location.search);
+  const urlCategory = urlParams.get("category");
+  for (const categoryFilter of categoryFilters) {
+    if (categoryFilter.value === urlCategory) {
+      categoryFilter.checked = true;
+    }
+  }
+  filterProducts();
 }
