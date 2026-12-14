@@ -10,9 +10,12 @@ const featuredGrid = document.getElementById("featured-grid");
 // Restore saved cart from localStorage or create empty array if no cart is saved. JSON.parse is the opposite of JSON.stringify. Turning the string back into an array.
 const cart = JSON.parse(localStorage.getItem("cart")) || [];
 
-// Render product cards for catalogue
+// Render product cards. Used for catalogue and featured products on homepage.
 function renderProducts(productsToRender, targetGrid) {
   targetGrid.textContent = "";
+  if (productsToRender.length === 0) {
+    targetGrid.textContent = "No matching products found.";
+  }
   for (const product of productsToRender) {
     const productCard = document.createElement("article");
     productCard.classList.add("product-card");
