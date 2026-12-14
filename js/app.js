@@ -92,13 +92,28 @@ function renderCart(cartToRender) {
     const itemCard = document.createElement("article");
     itemCard.classList.add("item-card");
     const selectedProduct = products.find((product) => product.id === item.id);
+    // Create HTML elements for the cart items. The data comes from the products array and contains no untrusted user input.
     itemCard.innerHTML = `
     <p class="item-card__brand">${selectedProduct.brand}</p>
     <h2 class="item-card__name">${selectedProduct.name}</h2>
-    <p class="item-card__price">${selectedProduct.price}</p>
-    <div class="item-card__quantity">${item.quantity}</div>
+    <p class="item-card__price">${selectedProduct.price} kr</p>
+    <div class="item-card__quantity">
+    <button class="item-card__decrease" type="button">-</button>
+    <span class="item-card__quantity-value">${item.quantity}</span>
+    <button class="item-card__increase" type="button">+</button>
+    </div>
     <p class="item-card__subtotal">${selectedProduct.price * item.quantity} kr</p>
     `;
+    const increaseButton = itemCard.querySelector(".item-card__increase");
+    increaseButton.addEventListener("click", function () {
+      addToCart(item.id);
+      renderCart(cart);
+    });
+    if (item.quantity >= selectedProduct.stock) {
+      increaseButton.disabled = true;
+    }
+    const decreaseButton = itemCard.querySelector(".item-card__decrease");
+
     cartItems.appendChild(itemCard);
   }
 }
