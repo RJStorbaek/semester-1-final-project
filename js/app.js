@@ -133,9 +133,25 @@ function renderCart(cartToRender) {
 
     cartItems.appendChild(itemCard);
   }
+  renderCartSummary();
 }
 
 // Render cart only if cartItems exists. Ensures renderCart is only executed on the shopping cart page.
 if (cartItems) {
   renderCart(cart);
+}
+// Show cart total and total item count
+function renderCartSummary() {
+  let totalPrice = 0;
+  let totalQuantity = 0;
+  for (const item of cart) {
+    const selectedProduct = products.find((product) => product.id === item.id);
+    totalPrice += selectedProduct.price * item.quantity;
+    totalQuantity += item.quantity;
+  }
+  cartSummary.innerHTML = `
+<h2 class="cart__summary-headline">Order summary (${totalQuantity} items)</h2>
+<p class="cart__summary-total">Total: ${totalPrice} kr</p>
+<button class="cart__checkout" type="button">Checkout</button>
+`;
 }
