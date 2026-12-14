@@ -117,6 +117,26 @@
                 class="catalogue__search"
                 placeholder="Search products"
               />
+              <label for="product-sort" class="catalogue__sort-label"
+                >Sort by</label
+              >
+              <select id="product-sort" class="catalogue__sort">
+                <option class="catalogue__sort-option" value="default">
+                  Default
+                </option>
+                <option class="catalogue__sort-option" value="price-ascending">
+                  Price: Low to high
+                </option>
+                <option class="catalogue__sort-option" value="price-descending">
+                  Price: High to low
+                </option>
+                <option class="catalogue__sort-option" value="name-ascending">
+                  Name: A-Z
+                </option>
+                <option class="catalogue__sort-option" value="name-descending">
+                  Name: Z-A
+                </option>
+              </select>
             </div>
             <div class="catalogue__grid" id="product-grid"></div>
           </div>

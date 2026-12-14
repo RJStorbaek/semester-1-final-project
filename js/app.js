@@ -4,6 +4,7 @@ const cartItems = document.getElementById("cart-items");
 const cartCount = document.getElementById("cart-count");
 const categoryFilters = document.querySelectorAll('input[name="category"]');
 const productSearch = document.getElementById("product-search");
+const productSort = document.getElementById("product-sort");
 
 // Restore saved cart from localStorage or create empty array if no cart is saved. JSON.parse is the opposite of JSON.stringify. Turning the string back into an array.
 const cart = JSON.parse(localStorage.getItem("cart")) || [];
@@ -199,14 +200,14 @@ for (const categoryFilter of categoryFilters) {
     filterProducts();
   });
 }
-// Add search functionality
+// Add search functionality.
 if (productSearch) {
   productSearch.addEventListener("input", function () {
     filterProducts();
   });
 }
 
-// Combine category filtering and product searching
+// Combine category filtering, product searching and sorting.
 function filterProducts() {
   let filteredProducts = products;
   const selectedCategory = document.querySelector(
@@ -226,5 +227,23 @@ function filterProducts() {
       product.description.toLowerCase().includes(searchValue) ||
       product.category.toLowerCase().includes(searchValue),
   );
+
+  //   Add sort functionality.
+  const sortValue = productSort.value;
+  if (sortValue === "price-ascending") {
+    filteredProducts.sort((a, b) => a.price - b.price);
+  } else if (sortValue === "price-descending") {
+    filteredProducts.sort((a, b) => b.price - a.price);
+  } else if (sortValue === "name-ascending") {
+    filteredProducts.sort((a, b) => a.name.localeCompare(b.name));
+  } else if (sortValue === "name-descending") {
+    filteredProducts.sort((a, b) => b.name.localeCompare(a.name));
+  }
   renderProducts(filteredProducts);
+}
+
+if (productSort) {
+  productSort.addEventListener("change", function () {
+    filterProducts();
+  });
 }
