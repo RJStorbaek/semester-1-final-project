@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="./css/layout.css" />
     <link rel="stylesheet" href="./css/logo.css" />
     <link rel="stylesheet" href="./css/header.css" />
+    <link rel="stylesheet" href="./css/catalogue.css" />
     <link rel="stylesheet" href="./css/footer.css" />
     <title>Shopping Cart</title>
   </head>
@@ -34,7 +35,15 @@
         </ul>
       </nav>
     </header>
-    <main></main>
+    <main>
+      <section class="cart">
+        <h1 class="cart__headline"></h1>
+        <div class="cart__layout">
+          <div class="cart__items" id="cart-items"></div>
+          <aside class="cart__summary" id="cart-summary"></aside>
+        </div>
+      </section>
+    </main>
     <footer class="footer">
       <a href="./index.html" class="logo"
         >fullstendig<span class="logo__accent">.</span></a

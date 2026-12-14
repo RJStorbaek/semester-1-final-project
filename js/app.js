@@ -1,9 +1,11 @@
 const productGrid = document.getElementById("product-grid");
+const cartSummary = document.getElementById("cart-summary");
+const cartItems = document.getElementById("cart-items");
 
 // Restore saved cart from localStorage or create empty array if no cart is saved. JSON.parse is the opposite of JSON.stringify. Turning the string back into an array.
 const cart = JSON.parse(localStorage.getItem("cart")) || [];
 
-// Render product cards
+// Render product cards for catalogue
 function renderProducts(productsToRender) {
   productGrid.textContent = "";
   for (const product of productsToRender) {
@@ -11,7 +13,7 @@ function renderProducts(productsToRender) {
     productCard.classList.add("product-card");
     const existingCartItem = cart.find((item) => item.id === product.id);
     let buttonText = "Add to cart";
-    // Give stock value and message different colours and messages based on stock, and disable the add to cart button for out of stock products.
+    // Give stock value and message, different colours and messages based on stock, and disable the add to cart button for out of stock products.
     let stockMessage;
     let stockClass;
     let buttonStatus;
@@ -33,7 +35,7 @@ function renderProducts(productsToRender) {
       buttonStatus = "disabled";
       buttonText = "Maximum stock reached";
     }
-
+    // Create HTML elements for the product cards. The data comes from the products array and contains no untrusted user input.
     productCard.innerHTML = `
     <p class="product-card__brand">${product.brand}</p>
     <h2 class="product-card__name">${product.name}</h2>
@@ -57,7 +59,7 @@ function renderProducts(productsToRender) {
     productGrid.appendChild(productCard);
   }
 }
-//  Only render product cards if productGrid exists. This stops the products from being rendered on index.html and cart.html
+//  Only render product cards if productGrid exists. This stops the products from being rendered on index.html and cart.html.
 if (productGrid) {
   renderProducts(products);
 }
@@ -77,7 +79,32 @@ function addToCart(productId) {
   }
   saveCart();
 }
-// localStorage to stop array from being reset when navigating to another page or refreshing. localStorage only stores strings, so the cart array has to be converted to a string
+// localStorage to stop array from being reset when navigating to another page or refreshing. localStorage only stores strings, so the cart array has to be converted to a string.
 function saveCart() {
   localStorage.setItem("cart", JSON.stringify(cart));
+}
+
+// Render cart
+
+function renderCart(cartToRender) {
+  cartItems.textContent = "";
+  for (const item of cartToRender) {
+    const itemCard = document.createElement("article");
+    itemCard.classList.add("item-card");
+    const selectedProduct = products.find((product) => product.id === item.id);
+    console.log(selectedProduct);
+    itemCard.innerHTML = `
+    <p class="item-card__brand">${selectedProduct.brand}</p>
+    <h2 class="item-card__name">${selectedProduct.name}</h2>
+    <p class="item-card__price">${selectedProduct.price}</p>
+    <div class="item-card__quantity">${item.quantity}</div>
+    <p class="item-card__subtotal">${selectedProduct.price * item.quantity} kr</p>
+    `;
+    cartItems.appendChild(itemCard);
+  }
+}
+
+// Render cart only if cartItems exists. Ensures renderCart is only executed on the shopping cart page.
+if (cartItems) {
+  renderCart(cart);
 }
