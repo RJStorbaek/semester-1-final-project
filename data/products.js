@@ -9,7 +9,7 @@ const products = [
     description: "6 cores, 12 threads, AM5, up to 5.4 GHz, 65W",
     price: 2190,
     stock: 24,
-    image: "",
+    image: "./assets/images/products/ryzen5.jpg",
     featured: false,
   },
   {
@@ -20,7 +20,7 @@ const products = [
     description: "8 cores, 16 threads, AM5, up to 5.2 GHz, 120W",
     price: 4490,
     stock: 3,
-    image: "",
+    image: "./assets/images/products/ryzen7.jpg",
     featured: true,
   },
   {
@@ -31,7 +31,7 @@ const products = [
     description: "24 cores, 24 threads, LGA1851, up to 5.7 GHz, 125W",
     price: 6690,
     stock: 18,
-    image: "",
+    image: "./assets/images/products/ultra9.jpg",
     featured: false,
   },
   {
@@ -42,7 +42,7 @@ const products = [
     description: "16GB GDDR7, PCIe 5.0, 256-bit, DLSS 4",
     price: 17990,
     stock: 0,
-    image: "",
+    image: "./assets/images/products/5070ti.jpg",
     featured: false,
   },
   {
@@ -53,7 +53,7 @@ const products = [
     description: "16GB GDDR7, PCIe 5.0, 256-bit, DLSS 4",
     price: 28990,
     stock: 0,
-    image: "",
+    image: "./assets/images/products/5080.jpg",
     featured: false,
   },
   {
@@ -64,7 +64,7 @@ const products = [
     description: "32GB GDDR7, PCIe 5.0, 512-bit, DLSS 4",
     price: 99990,
     stock: 0,
-    image: "",
+    image: "./assets/images/products/5090.jpg",
     featured: true,
   },
   {
@@ -75,7 +75,7 @@ const products = [
     description: "32GB (2 × 16GB), DDR5, 6000 MT/s, CL36",
     price: 7490,
     stock: 2,
-    image: "",
+    image: "./assets/images/products/fury.jpg",
     featured: false,
   },
   {
@@ -86,7 +86,7 @@ const products = [
     description: "64GB (2 × 32GB), DDR5, 6000 MT/s, CL30",
     price: 24990,
     stock: 0,
-    image: "",
+    image: "./assets/images/products/vengeance.jpg",
     featured: true,
   },
   {
@@ -97,7 +97,7 @@ const products = [
     description: "96GB (2 × 48GB), DDR5, 6400 MT/s, CL32, RGB",
     price: 30990,
     stock: 0,
-    image: "",
+    image: "./assets/images/products/trident.jpg",
     featured: false,
   },
   {
@@ -108,7 +108,7 @@ const products = [
     description: "1TB, M.2 NVMe, PCIe 4.0, up to 7450 MB/s read",
     price: 2990,
     stock: 12,
-    image: "",
+    image: "./assets/images/products/990.jpg",
     featured: false,
   },
   {
@@ -119,7 +119,7 @@ const products = [
     description: "2TB, M.2 NVMe, PCIe 4.0, up to 7300 MB/s read",
     price: 5290,
     stock: 4,
-    image: "",
+    image: "./assets/images/products/SN850X.jpg",
     featured: false,
   },
   {
@@ -130,7 +130,7 @@ const products = [
     description: "4TB, M.2 NVMe, PCIe 5.0, up to 14800 MB/s read",
     price: 11990,
     stock: 0,
-    image: "",
+    image: "./assets/images/products/9100.jpg",
     featured: false,
   },
   {
@@ -141,7 +141,7 @@ const products = [
     description: "27-inch, 2560 × 1440, IPS, 165Hz, 1ms MPRT",
     price: 2990,
     stock: 32,
-    image: "",
+    image: "./assets/images/products/VG27AQ.jpg",
     featured: false,
   },
   {
@@ -152,7 +152,7 @@ const products = [
     description: "27-inch, 3840 × 2160, IPS Black, 60Hz, USB-C",
     price: 6490,
     stock: 16,
-    image: "",
+    image: "./assets/images/products/U2723QE.jpg",
     featured: false,
   },
   {
@@ -163,7 +163,7 @@ const products = [
     description: "32-inch, 3840 × 2160, QD-OLED, 240Hz, 0.03ms GTG",
     price: 12990,
     stock: 8,
-    image: "",
+    image: "./assets/images/products/PG32UCDM.jpg",
     featured: false,
   },
   {
@@ -174,7 +174,7 @@ const products = [
     description: "Wireless gaming mouse, HERO 2 sensor, 60g, USB-C",
     price: 1190,
     stock: 42,
-    image: "",
+    image: "./assets/images/products/Superlight.jpg",
     featured: true,
   },
   {
@@ -186,7 +186,7 @@ const products = [
       "Wireless mechanical keyboard, 75% layout, hot-swappable, QMK/VIA",
     price: 2990,
     stock: 24,
-    image: "",
+    image: "./assets/images/products/Q1.jpg",
     featured: false,
   },
   {
@@ -198,7 +198,7 @@ const products = [
       "Wireless gaming headset, active noise cancellation, Bluetooth, swappable batteries",
     price: 2990,
     stock: 19,
-    image: "",
+    image: "./assets/images/products/Arctis.jpg",
     featured: false,
   },
 ];

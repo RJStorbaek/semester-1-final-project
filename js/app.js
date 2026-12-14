@@ -45,6 +45,7 @@ function renderProducts(productsToRender, targetGrid) {
     }
     // Create HTML elements for the product cards. The data comes from the products array and contains no untrusted user input.
     productCard.innerHTML = `
+     <img class="product-card__image" src="${product.image}" alt="Illustrative image of ${product.category} hardware"/>
     <p class="product-card__brand">${product.brand}</p>
     <h2 class="product-card__name">${product.name}</h2>
     <p class="product-card__description">${product.description}</p>
@@ -120,6 +121,7 @@ function renderCart(cartToRender) {
     const selectedProduct = products.find((product) => product.id === item.id);
     // Create HTML elements for the cart items. The data comes from the products array and contains no untrusted user input.
     itemCard.innerHTML = `
+    <img class="item-card__image" src="${selectedProduct.image}" alt="Illustrative image of ${selectedProduct.category} hardware"/>
     <p class="item-card__brand">${selectedProduct.brand}</p>
     <h2 class="item-card__name">${selectedProduct.name}</h2>
     <p class="item-card__price">${selectedProduct.price} kr</p>

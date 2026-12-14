@@ -66,6 +66,10 @@
   grid-template-columns: repeat(2, 1fr);
   gap: 1rem;
 }
+.categories__image {
+  width: 4rem;
+  height: 4rem;
+}
 
 .categories__card {
   display: flex;
