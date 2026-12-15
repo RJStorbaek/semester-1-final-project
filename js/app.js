@@ -37,15 +37,17 @@ function renderProducts(productsToRender, targetGrid) {
       stockMessage = "Out of stock";
       stockClass = "product-card__stock--unavailable";
       buttonStatus = "disabled";
+      buttonText = "Not available";
     }
 
     if (existingCartItem && existingCartItem.quantity >= product.stock) {
       buttonStatus = "disabled";
       buttonText = "Maximum stock reached";
     }
-    // Create HTML elements for the product cards. The data comes from the products array and contains no untrusted user input.
+    // Create HTML elements for the product cards. The data comes from the products array and contains no untrusted user input. Wrapped the image in a div to get around a bug, causing excessive row heights when using subgrid in Firefox. This is explained further in the project documentation.
     productCard.innerHTML = `
-     <img class="product-card__image" src="${product.image}" alt="Illustrative image of ${product.category} hardware"/>
+    <div class="product-card__image-container">
+     <img class="product-card__image" src="${product.image}" alt="Illustrative image of ${product.category} hardware"/></div>
     <p class="product-card__brand">${product.brand}</p>
     <h2 class="product-card__name">${product.name}</h2>
     <p class="product-card__description">${product.description}</p>
