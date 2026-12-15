@@ -1,14 +1,36 @@
+# fullstendig.
+
+A fictional webshop for computer components and peripherals. Created as my final project for Introduksjon til web-utvikling. The website is built using HTML, CSS and JavaScript.
+
 Due to a misunderstanding regarding when development could begin, I had less time available for the planning phase than originally anticipated. As a result, I created a basic Figma wireframe focused on establishing the website's layout, colour palette and visual identity before beginning development.
 
 https://github.com/RJStorbaek/semester-1-final-project
 https://rjstorbaek.github.io/semester-1-final-project/
+
+## Features
+
+- Responsive layout
+- Product catalogue
+- Featured products
+- Category filtering
+- Product searching and sorting
+- Stock indicators and quantity restrictions
+- Shopping cart using localStorage
+- Simulated checkout
 
 ## Sources and credits
 
 The fictional pricing was inspired by Norwegian hardware prices in December 2026, loosely gathered from www.prisjakt.no.
 I used ChatGPT to gather prices and descriptions for the products.
 
-ChatGPT introduced me to URLSearchParams and helped me retrieve category values from the URL. I used this to connect the category links on the homepage to the existing filtering functionality.
+ChatGPT was used to solve some problems and introduced me to the following concepts:
+
+- Subgrid - CSS
+- URLSearchParams - JS
+- findIndex() and splice() - JS
+- Number() and dataset - JS, in combination with the HTML data-id attribute. This approach ended up being completely unnecessary.
+
+Both the concepts and their usage are further explained in comments in app.js and in documentation.pdf
 
 ### Images
 
@@ -17,7 +39,7 @@ https://pixabay.com/photos/computer-keyboard-apple-electronics-2564367/
 StockSnap (https://pixabay.com/users/stocksnap-894430/)
 from Pixabay. Used under the Pixabay Content License (https://pixabay.com/service/license-summary/)
 
-Most manufacturers of the products listed on my project, restrict the use of their images. As a result, the colour palette of the website took a hit, as I've used illustrative photographs for the catalogue, that don't necessarily depict the exact models listed. They are listed below, under the product name used in the project, whether the product on the image matches or not.
+I was unable to establish whether manufacturers of the products listed in my project restrict the use of their images. As a result, the colour palette of the website took a hit, as I've used illustrative photographs for the catalogue that don't necessarily depict the exact models listed. They are listed below, under the product name used in the project, regardless of whether the products in the images match.
 
 SVG files used as icons on category buttons on the homepage:
 Tabler Icons (https://tabler.io/icons/icon/cpu)

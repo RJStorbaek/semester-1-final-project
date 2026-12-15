@@ -60,6 +60,7 @@ function renderProducts(productsToRender, targetGrid) {
     const addToCartButton = productCard.querySelector(".product-card__button");
 
     addToCartButton.addEventListener("click", function () {
+      // HTML element has attribute data-id="${product.id}". dataset.id retrieves the value of this attribute as a string and Number() converts the string to a number. This allows the comparison of IDs in the addToCart function to work. Instead of using Number() and adding data-id attributes to the HTML elements, I could have just used addToCart(product.id);
       addToCart(Number(addToCartButton.dataset.id));
       const existingCartItem = cart.find((item) => item.id === product.id);
       if (existingCartItem.quantity >= product.stock) {
@@ -79,7 +80,7 @@ function addToCart(productId) {
     return;
   }
   const existingCartItem = cart.find((item) => item.id === productId);
-
+  // Pushes object to cart array if it does not exist already. If it already exists, increase quantity by 1. The object pushed to the cart array only contain the product ID and the quantity of each item.
   if (!existingCartItem) {
     cart.push({ id: productId, quantity: 1 });
   } else if (existingCartItem.quantity < selectedProduct.stock) {
@@ -96,13 +97,13 @@ function saveCart() {
 function decreaseQuantity(productId) {
   const existingCartItem = cart.find((item) => item.id === productId);
   if (!existingCartItem) {
-    //  Stops function from decreasing quantity of a product that is not in the cart.
+    // Guard clause. Stops function from decreasing quantity of a product that is not in the cart.
     return;
   } else if (existingCartItem.quantity > 1) {
     // if quantity of cart item is greater than 1, lower it by 1.
     existingCartItem.quantity--;
   } else {
-    // if cart item is 1, remove it from the cart.
+    // if cart item is 1, remove it from the cart. Splice removes an element based on its position in an array. findIndex finds this position and returns it.
     const itemIndex = cart.findIndex((item) => item.id === productId);
     cart.splice(itemIndex, 1);
   }
@@ -120,8 +121,10 @@ function renderCart(cartToRender) {
   for (const item of cartToRender) {
     const itemCard = document.createElement("article");
     itemCard.classList.add("item-card");
+    // Since the object pushed to the cart array only contains product ID and the quantity of each item, the remaining data has to be retrieved from products array using find() to compare the ID of the product, with the ID of the cart item.
     const selectedProduct = products.find((product) => product.id === item.id);
-    // Create HTML elements for the cart items. The data comes from the products array and contains no untrusted user input.
+    // Create HTML elements for the cart items. The data comes from the products array (and the cart array) and contains no untrusted user input.
+    // item-card__subtotal uses the price from the products array and the quantity from the cart array.
     itemCard.innerHTML = `
     <img class="item-card__image" src="${selectedProduct.image}" alt="Illustrative image of ${selectedProduct.category} hardware"/>
     <p class="item-card__brand">${selectedProduct.brand}</p>
@@ -255,6 +258,12 @@ if (productSort) {
 }
 
 // Add functionality to category buttons on the home page.
+// Using products.html?category=CPU as an example. URLSearchParams is used to read the query string parameters of a URL. In this case "window.location.search"
+// window is an object that represents the current browser window. location is a property of window, containing information about the current URL. search tells it to return the query string. In this case "?category=CPU".
+// window.location.protocol would for instance return "http:" from "http://127.0.0.1:5500/41/products.html?category=CPU"
+// URLSearchParams ignores the ? and recognises category as a key and = as the separator between the key and its value (CPU).
+// The logic following those constants then checks if the returned category matches a category filter.
+
 if (productGrid) {
   const urlParams = new URLSearchParams(window.location.search);
   const urlCategory = urlParams.get("category");
@@ -263,6 +272,7 @@ if (productGrid) {
       categoryFilter.checked = true;
     }
   }
+  //   Apply the filter to the products
   filterProducts();
 }
 
