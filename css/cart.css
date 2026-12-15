@@ -102,6 +102,17 @@
   cursor: pointer;
 }
 
+.item-card__decrease:not(:disabled):hover,
+.item-card__decrease:not(:disabled):focus-visible,
+.item-card__increase:not(:disabled):hover,
+.item-card__increase:not(:disabled):focus-visible {
+  transform: scale(1.05);
+}
+.item-card__decrease:not(:disabled):active,
+.item-card__increase:not(:disabled):active {
+  transform: scale(0.98);
+}
+
 .item-card__increase:disabled {
   cursor: not-allowed;
   background-color: var(--color-button-disabled);
@@ -177,4 +188,12 @@
   min-height: 3.25rem;
   font-size: 1.2rem;
   font-weight: 600;
+}
+
+.cart__checkout:hover,
+.cart__checkout:focus-visible {
+  transform: scale(1.02);
+}
+.cart__checkout:active {
+  transform: scale(0.98);
 }

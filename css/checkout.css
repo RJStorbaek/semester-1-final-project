@@ -1,0 +1,20 @@
+.checkout__button {
+  background-color: var(--color-accent);
+  color: var(--color-text-primary);
+  text-decoration: none;
+  font-weight: 500;
+  padding: 0.5rem 1.5rem;
+  border-radius: 4px;
+  font-family: var(--font-main);
+  cursor: pointer;
+  /* All other buttons in this project are inside flex containers or grid containers, and therefore can be transformed. This button is not inside such a container, and therefore needs display:inline-block for the interaction effects to work. */
+  display: inline-block;
+}
+
+.checkout__button:hover,
+.checkout__button:focus-visible {
+  transform: scale(1.05);
+}
+.checkout__button:active {
+  transform: scale(0.98);
+}
