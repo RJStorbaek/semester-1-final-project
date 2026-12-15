@@ -132,7 +132,8 @@ function renderCart(cartToRender) {
     <span class="item-card__quantity-value">${item.quantity}</span>
     <button class="item-card__increase" type="button">+</button>
     </div>
-    <p class="item-card__subtotal">${selectedProduct.price * item.quantity} kr</p>
+    <p class="item-card__stock">Available Stock: ${selectedProduct.stock}</p>
+    <p class="item-card__subtotal">Subtotal: ${selectedProduct.price * item.quantity} kr</p>
     `;
     // Add button on the cart page that increases quantity of an item in the cart. Uses the logic used for the add to cart button.
     const increaseButton = itemCard.querySelector(".item-card__increase");

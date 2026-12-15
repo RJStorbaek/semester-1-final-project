@@ -33,6 +33,16 @@
   font-weight: 500;
   padding: 0.5rem 1.5rem;
   border-radius: 4px;
+  font-family: var(--font-main);
+  cursor: pointer;
+}
+
+.promo__button:hover,
+.promo__button:focus-visible {
+  transform: scale(1.05);
+}
+.promo__button:active {
+  transform: scale(0.98);
 }
 
 .promo__image {
@@ -81,6 +91,14 @@
   border-radius: 4px;
   padding: 1rem;
   gap: 1rem;
+}
+
+.categories__card:hover,
+.categories__card:focus-visible {
+  transform: scale(1.05);
+}
+.categories__card:active {
+  transform: scale(0.98);
 }
 
 @media (min-width: 600px) {
