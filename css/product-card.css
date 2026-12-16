@@ -67,7 +67,7 @@
 .product-card__button {
   font-family: var(--font-main);
   background-color: var(--color-accent);
-  color: var(--color-main);
+  color: var(--color-text-primary);
   cursor: pointer;
   border-radius: 4px;
   border: none;
