@@ -32,7 +32,7 @@ ChatGPT was used to solve some problems and introduced me to the following conce
 - findIndex() and splice() - JS
 - Number() and dataset - JS, in combination with the HTML data-id attribute. This approach ended up being completely unnecessary.
 
-Both the concepts and their usage are further explained in comments in app.js and in documentation.pdf
+Both the concepts and their usage are further explained in comments in app.js and in project_documentation.pdf
 
 ### Images
 

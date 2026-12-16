@@ -179,7 +179,8 @@ function renderCartSummary() {
   if (totalQuantity === 0) {
     checkoutButton.hidden = true;
   }
-  // Make checkoutButton empty the cart array, and take take user to checkout.html
+  // Make checkoutButton empty the cart array, and take user to checkout.html
+  //   Setting an array's length to 0 empties it.
   checkoutButton.addEventListener("click", function () {
     cart.length = 0;
     saveCart();
