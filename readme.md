@@ -2,6 +2,8 @@
 
 A fictional webshop for computer components and peripherals. Created as my final project for Introduksjon til web-utvikling. The website is built using HTML, CSS and JavaScript.
 
+This website is a student project created for educational purposes. It is not an official or affiliated website.
+
 Due to a misunderstanding regarding when development could begin, I had less time available for the planning phase than originally anticipated. As a result, I created a basic Figma wireframe focused on establishing the website's layout, colour palette and visual identity before beginning development.
 
 https://github.com/RJStorbaek/semester-1-final-project
@@ -93,3 +95,10 @@ https://unsplash.com/license
 
 Inter (https://fonts.google.com/specimen/Inter)
 https://github.com/rsms/inter/blob/master/LICENSE.txt
+
+#### Note
+
+I was unsure whether the git folder was supposed to be included or not. It is not
+mentioned in the delivery format section of the assignment, so I did not go out of my
+way to not include it. The anonymity aspect already goes out the window by using a
+personal github repository.
